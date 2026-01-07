@@ -1,0 +1,45 @@
+services:
+  openmanus:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: openmanus:latest
+    container_name: openmanus
+    # 使用 tty 模式以支持交互式命令行
+    tty: true
+    stdin_open: true
+    # 环境变量配置
+    environment:
+      - PYTHONUNBUFFERED=1
+      - DISPLAY=:99
+      - VNC_PASSWORD=openmanus123
+    # 将本地配置文件挂载到容器中
+    volumes:
+      - ./config:/app/OpenManus/config
+      - ./workspace:/app/OpenManus/workspace
+      # 如果需要持久化日志
+      - ./logs:/app/OpenManus/logs
+    # 如果需要暴露 API 端口（用于 MCP 服务器等）
+    ports:
+      - "15040:8000" # API 端口
+      - "15041:5900" # VNC 端口（实时监控浏览器）
+      - "15042:6080" # noVNC 端口（Web 浏览器访问）
+      - "15043:9222" # Chrome 远程调试端口（推荐！更简单）
+    # 可选：资源限制
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '4'
+    #       memory: 4G
+    #     reservations:
+    #       cpus: '2'
+    #       memory: 2G
+    # 启动命令 - 默认使用交互式 bash
+    # 你可以根据需要修改为以下选项之一：
+    # command: ["python", "main.py"]  # 运行主程序
+    # command: ["python", "run_mcp.py"]  # 运行 MCP 版本
+    # command: ["python", "run_flow.py"]  # 运行多智能体版本
+    command: [ "bash" ]
+    restart: unless-stopped
+    # 网络模式
+    network_mode: bridge

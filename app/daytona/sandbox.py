@@ -1,6 +1,6 @@
 import time
 
-from daytona import (
+from daytona_sdk import (
     CreateSandboxFromImageParams,
     Daytona,
     DaytonaConfig,
@@ -12,7 +12,6 @@ from daytona import (
 
 from app.config import config
 from app.utils.logger import logger
-
 
 # load_dotenv()
 daytona_settings = config.daytona
