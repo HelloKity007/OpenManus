@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenManus Browser Connector</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🤖 OpenManus</h1>
+      <div class="status" id="status">
+        <span class="status-indicator" id="statusIndicator"></span>
+        <span class="status-text" id="statusText">未连接</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- 连接设置 -->
+      <section id="connectionSection">
+        <h2>连接设置</h2>
+        <form id="connectForm">
+          <div class="form-group">
+            <label for="serverUrl">服务器地址</label>
+            <input
+              type="text"
+              id="serverUrl"
+              placeholder="wss://localhost:8000/browser_connector/ws"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="authToken">认证令牌</label>
+            <input
+              type="password"
+              id="authToken"
+              placeholder="输入您的认证令牌"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="connectBtn">
+            连接
+          </button>
+        </form>
+      </section>
+
+      <!-- 连接状态 -->
+      <section id="statusSection" style="display: none;">
+        <h2>连接信息</h2>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">服务器</span>
+            <span class="info-value" id="connectedServer">-</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">会话ID</span>
+            <span class="info-value" id="sessionId">-</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">活动任务</span>
+            <span class="info-value" id="activeTasks">0</span>
+          </div>
+        </div>
+
+        <button class="btn btn-secondary" id="disconnectBtn">
+          断开连接
+        </button>
+      </section>
+
+      <!-- 活动任务列表 -->
+      <section id="tasksSection" style="display: none;">
+        <h2>活动任务</h2>
+        <div id="tasksList" class="tasks-list">
+          <!-- 任务项将动态添加 -->
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="links">
+        <a href="#" id="settingsLink">设置</a>
+        <a href="#" id="helpLink">帮助</a>
+        <a href="#" id="aboutLink">关于</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
